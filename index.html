@@ -560,6 +560,12 @@ body{top:0!important}
 
 }
 
+
+/* BOTONES VER DETALLE PARA LAS OCHO CATEGORIAS */
+.btn-detail{display:block;width:100%;margin:10px auto 4px;padding:11px 16px;background:linear-gradient(135deg,#f5df91,#d4af37,#b88625);color:#090909;border:1px solid #f5df91;border-radius:24px;font-weight:bold;text-align:center;cursor:pointer}
+.btn-detail:hover{filter:brightness(1.12)}
+.gallery-item{min-width:0;text-align:center;background:transparent}
+.gallery-item img{width:100%;height:auto;display:block}
 </style>
 
 </head>
@@ -1875,6 +1881,36 @@ document.addEventListener("keydown",function(event){
 })();
 
 </script>
+
+
+
+/* BOTONES VER DETALLE EN LAS OCHO CATEGORIAS DE PERFUMES */
+(function(){
+ const categoryIds=["mythologik","femme","homme","sanvalentin","luxemujer","luxehombre","luxemixto","infantil"];
+ categoryIds.forEach(function(id){
+  const section=document.getElementById(id);
+  if(!section)return;
+  section.querySelectorAll(".gallery img, .product-card img").forEach(function(img){
+   if(img.dataset.detailButtonAdded==="true")return;
+   img.dataset.detailButtonAdded="true";
+   let host=img.parentElement;
+   if(img.closest(".gallery")){
+    const item=document.createElement("div");
+    item.className="gallery-item";
+    img.parentNode.insertBefore(item,img);
+    item.appendChild(img);
+    host=item;
+   }
+   const button=document.createElement("button");
+   button.type="button";
+   button.className="btn-detail";
+   button.textContent="VER DETALLE";
+   button.setAttribute("aria-label","Ver detalle de "+(img.alt||"este perfume"));
+   button.addEventListener("click",function(){img.click();});
+   host.insertBefore(button,img.nextSibling);
+  });
+ });
+})();
 
 </body>
 
